@@ -1,0 +1,34 @@
+const terms=[['존중','모든 사람을 소중한 존재로 대하는 태도'],['평등','누구나 동등한 존엄과 권리를 가진다는 원칙'],['차별','합리적 이유 없이 불리하게 대하거나 배제하는 것'],['자유','다른 사람의 권리를 존중하며 스스로 생각하고 행동하는 것'],['동의','충분히 알고 강요 없이 허락하는 것. 나중에 바꿀 수도 있어요'],['사생활','나의 개인 생활과 정보를 함부로 침해받지 않는 것'],['참여','나에게 영향을 주는 일에 의견을 내고 함께하는 것'],['교육권','차별 없이 배우고 교육받을 권리'],['접근성','누구나 시설·정보·서비스를 이용할 수 있는 정도'],['안전','폭력이나 위험으로부터 보호받는 것'],['휴식권','충분히 쉬고 여가를 누릴 권리'],['연대','다른 사람의 어려움에 관심을 갖고 함께 행동하는 것']];
+const cards=[
+['온라인 생활','친구가 내 허락 없이 사진을 단체 대화방에 올렸어요.',['동의','사생활','존중'],'사진 속 사람의 의사를 먼저 확인하고, 원하지 않는 사진은 삭제하도록 요청할 수 있어요.'],
+['학교 생활','학급 대표를 뽑는데 특정 성별의 학생만 후보가 될 수 있대요.',['평등','차별','참여'],'성별만으로 참여 기회를 제한하는 규칙이 타당한지 살펴보아요.'],
+['함께 쓰는 공간','마을 도서관 입구에 계단만 있어 휠체어 이용자가 들어가기 어려워요.',['접근성','평등','교육권'],'경사로와 승강기처럼 이용의 장벽을 줄이는 방법을 생각해보아요.'],
+['학교 생활','학급 여행 장소를 정하면서 몇몇 친구의 의견은 듣지 않았어요.',['참여','존중','평등'],'모든 학생이 의견을 낼 기회를 가질 수 있도록 방법을 정해보아요.'],
+['배움의 기회','집에 인터넷과 컴퓨터가 없는 친구가 온라인 과제를 하기 어려워해요.',['교육권','접근성','평등'],'같은 과제를 주는 것에 더해, 참여에 필요한 지원도 살펴보아요.'],
+['함께하는 놀이','친구의 말투가 다르다는 이유로 모둠에서 계속 빼려고 해요.',['차별','존중','연대'],'차이를 이유로 배제하지 않도록 함께 말하고 행동할 수 있어요.'],
+['온라인 생활','친구가 휴대전화 비밀번호와 개인 대화를 보여달라고 계속 요구해요.',['사생활','동의','존중'],'친한 사이에도 개인 정보를 공개하지 않을 권리를 존중해야 해요.'],
+['학교 생활','학생이 수업에 관한 다른 의견을 냈더니, 말하지 말라는 이야기를 들었어요.',['자유','참여','존중'],'서로를 해치지 않는 방식으로 의견을 말하고 들을 기회가 필요해요.'],
+['쉼과 생활','해야 할 일이 너무 많아 매일 잠이 부족하고 쉬거나 놀 시간도 없어요.',['휴식권','존중','안전'],'건강하게 생활하는 데 필요한 수면과 휴식 시간을 함께 살펴보아요.'],
+['함께 쓰는 공간','체육관 안내 방송만 나오고 글 안내가 없어, 소리를 듣기 어려운 친구가 내용을 놓쳤어요.',['접근성','평등','참여'],'문자 안내나 시각 신호 등 여러 방식으로 정보를 전할 수 있어요.'],
+['학교 생활','친구를 싫어한다며 여러 학생이 단체 대화방에서 위협하는 말을 보내요.',['안전','존중','연대'],'괴롭힘을 멈추고, 신뢰하는 어른에게 도움을 요청하며 피해 학생을 지지해요.'],
+['나의 선택','친구가 싫다고 말했는데도 계속 껴안고 장난이라며 웃어요.',['동의','존중','안전'],'장난이라고 생각해도 상대가 원하지 않는 신체 접촉은 멈춰야 해요.'],
+['함께하는 행동','차별받는 친구를 보고 다른 학생들이 함께 개선을 요청하는 편지를 써요.',['연대','참여','평등'],'어려움을 개인의 문제로만 두지 않고 함께 바꾸는 행동이에요.'],
+['배움의 기회','글을 읽기 어려운 친구에게 작은 글씨로 된 자료만 주고, 다른 방식은 제공하지 않아요.',['접근성','교육권','평등'],'큰 글씨, 음성, 쉬운 설명 등 배울 수 있는 다양한 방법을 마련해요.'],
+['나의 선택','동아리에서 내 생각과 다른 의견을 가진 친구에게 탈퇴하라고 해요.',['자유','존중','참여'],'의견이 달라도 서로 말할 기회를 보장하며 함께 지낼 방법을 찾아요.']];
+const $=id=>document.getElementById(id);let deck=[],idx=0,selected=new Set(),logs=[],required=3,seconds=60,deadline=0,ticker=null,ended=false;
+function show(id){['home','play','ready','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function remaining(){return Math.max(0,deadline-Date.now())}
+function tick(){if(ended)return;const r=remaining();$('timer').textContent=`残り`.replace('残り','남은 시간')+` ${Math.ceil(r/1000)}초`;$('timer').classList.toggle('danger',r<=10000);$('timebar').value=r;if(r<=0)complete(false,'시간이 끝났어요. 이번 카드는 실패!')}
+function update(){const text=$('sentence').value.normalize('NFC');$('selection').textContent=`선택한 단어 ${selected.size} / ${required}개`;$('included').textContent=[...selected].map(w=>`${text.includes(w)?'✓':'○'} ${w}`).join('　');document.querySelectorAll('#words button').forEach(b=>{b.setAttribute('aria-pressed',selected.has(b.dataset.word));b.disabled=ended||(!selected.has(b.dataset.word)&&selected.size>=required);b.classList.toggle('locked',b.disabled&&!selected.has(b.dataset.word))})}
+function render(){selected.clear();ended=false;$('sentence').value='';$('sentence').disabled=false;$('submit').disabled=false;$('validation').textContent='';$('feedback').classList.add('hidden');$('next').classList.add('hidden');$('progress').textContent=`상황 카드 ${idx+1} / ${deck.length} · 통과 ${logs.filter(r=>r.pass).length}개`;$('category').textContent=deck[idx][0];$('story').textContent=deck[idx][1];$('instruction').textContent=`인권 단어 ${required}개를 골라주세요`;$('words').replaceChildren();terms.forEach(([word,meaning])=>{let b=document.createElement('button');b.className='word';b.dataset.word=word;let strong=document.createElement('strong');strong.textContent=word;let small=document.createElement('small');small.textContent=meaning;b.append(strong,small);b.onclick=()=>{if(ended)return;if(remaining()<=0){tick();return}selected.has(word)?selected.delete(word):selected.size<required&&selected.add(word);update()};$('words').append(b)});deadline=Date.now()+seconds*1000;$('timebar').max=seconds*1000;update();clearInterval(ticker);ticker=setInterval(tick,100);tick();show('play')}
+function checkSentence(text,words,n){const missing=words.filter(w=>!text.normalize('NFC').includes(w));if(words.length!==n)return `단어를 ${n}개 선택해주세요.`;if(missing.length)return `아직 들어가지 않은 단어: ${missing.join(', ')}`;const rest=words.reduce((s,w)=>s.split(w).join(''),text).replace(/[\s\p{P}\p{S}\d]/gu,'');if(rest.length<5)return '단어만 나열하지 말고 생각이나 행동을 담은 문장으로 완성해주세요.';return ''}
+$('start').onclick=()=>{required=Number($('count').value);seconds=Number($('seconds').value);deck=shuffle(cards).slice(0,Number($('rounds').value));idx=0;logs=[];render()};
+$('sentence').addEventListener('input',()=>{if(!ended&&remaining()<=0){tick();return}update()});$('submit').onclick=()=>{if(ended)return;if(remaining()<=0){tick();return}const error=checkSentence($('sentence').value,[...selected],required);if(error){$('validation').textContent=error;return}complete(true,'통과! 선택한 인권 단어를 모두 넣어 시간 안에 문장을 완성했어요.')};
+function complete(pass,message){if(ended)return;ended=true;clearInterval(ticker);logs.push({story:deck[idx][1],terms:[...selected],sentence:$('sentence').value,pass});$('sentence').disabled=true;$('submit').disabled=true;update();$('validation').textContent='';$('feedback').textContent=message+' 문장의 의미가 상황에 어울리는지도 다시 읽어보아요.';$('feedback').classList.remove('hidden');$('next').textContent=idx+1>=deck.length?'나의 결과 보기':'다음 카드 준비하기';$('next').classList.remove('hidden')}
+$('next').onclick=()=>{idx++;if(idx>=deck.length){finish();return}$('readyText').textContent=`${deck.length}장 중 ${idx}장 완료 · 통과 ${logs.filter(r=>r.pass).length}개`;show('ready')};$('continue').onclick=render;
+function finish(){clearInterval(ticker);show('result');$('summary').textContent=`${required}개 단어 · 카드당 ${seconds}초 · ${logs.length}장 도전 / 통과 ${logs.filter(r=>r.pass).length}장 / 실패 ${logs.filter(r=>!r.pass).length}장`;$('records').replaceChildren();logs.forEach((r,i)=>{const a=document.createElement('article');a.className='record';[`${i+1}. ${r.pass?'통과':'실패'} · ${r.story}`,`선택한 단어: ${r.terms.join(' · ')||'없음'}`,`나의 문장: ${r.sentence||'작성하지 못했어요.'}`].forEach((text,j)=>{let e=document.createElement(j?'p':'h3');e.textContent=text;a.append(e)});$('records').append(a)})}
+$('print').onclick=()=>window.print();$('restart').onclick=()=>{clearInterval(ticker);show('home')};document.addEventListener('visibilitychange',()=>{if(!ended&&deadline&& !$('play').classList.contains('hidden'))tick()});
+
+function newGame(){clearInterval(ticker);ticker=null;ended=true;deadline=0;deck=[];logs=[];idx=0;selected.clear();show('home')}
+$('newGame').onclick=newGame;$('newGameReady').onclick=newGame;
