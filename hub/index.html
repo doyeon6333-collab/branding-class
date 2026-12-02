@@ -131,11 +131,13 @@ main{padding:8px 0 0}
 .card:hover .go svg{transform:translateX(4px)}
 
 /* 5번 카드는 가로 전체 (오늘의 활동지) */
-.card.wide{grid-column:1 / -1;min-height:150px;align-items:center}
-.card.wide .body{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
-.card.wide h2{flex:0 0 auto}
-.card.wide p{margin-top:0}
-.card.wide .go{margin-top:0;margin-left:auto}
+.card.wide{
+  grid-column:1 / -1;min-height:150px;
+  display:grid;grid-template-columns:60px minmax(0,1fr) auto;
+  align-items:center;gap:20px;
+}
+.card.wide .body{display:block}
+.card.wide .go{margin-top:0;white-space:nowrap;padding-right:2px}
 
 /* ── 안내 ───────────────────────────────────────────── */
 footer{padding:34px 0 54px}
@@ -155,8 +157,8 @@ footer{padding:34px 0 54px}
   header{padding:40px 0 24px}
   .grid{grid-template-columns:1fr;gap:14px}
   .card{padding:22px 20px 20px 26px;min-height:0;gap:14px}
-  .card.wide .body{display:block}
-  .card.wide .go{margin-top:14px;margin-left:0}
+  .card.wide{grid-template-columns:52px minmax(0,1fr);gap:14px}
+  .card.wide .go{grid-column:2;margin-top:8px}
   .badge{width:52px;height:52px;border-radius:16px;font-size:19px}
   .card h2{font-size:21px}
   .card p{font-size:15.5px}
@@ -244,9 +246,9 @@ footer{padding:34px 0 54px}
           <span class="tag">활동지 작성 · 제출</span>
           <h2>마음으로 읽는 인권 교실</h2>
           <p>선생님이 알려 준 수업 코드로 들어가 활동지를 쓰고 제출해요.</p>
-          <span class="go">활동 열기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-          </span>
+        </span>
+        <span class="go">활동 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
         </span>
       </a>
 
